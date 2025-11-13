@@ -1,0 +1,10 @@
+{
+  "devDependencies": {
+    "eslint-plugin-jest": "^29.0.1"
+  },
+  "dependencies": {
+    "firebase": "^12.4.0",
+    "react-slick": "^0.31.0",
+    "slick-carousel": "^1.8.1"
+  }
+}
