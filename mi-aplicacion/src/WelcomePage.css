@@ -1,0 +1,254 @@
+/* Contenedor principal */
+.welcome-container {
+  height: 117vh; /* Ajustar la altura del contenedor principal */
+  background-image: url("/public/Fondohome.png");
+  background-size: 97% auto; /* La imagen se ajusta en el ancho, pero la altura es automática */
+  background-position: center center; /* Centra la imagen */
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* Coloca los elementos en la parte superior */
+  align-items: center;
+  position: relative;
+  color: white;
+  text-align: center;
+  padding-top: 120px; /* Espacio para que el contenido no quede debajo del header */
+}
+
+/* Encabezado */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 10px 40px;
+  position: fixed; /* 🔹 fija el header mientras haces scroll */
+  top: 0;
+  left: 0;
+  background-color: rgba(255, 255, 255, 0.95); /* 🔹 fondo blanco semitransparente */
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Contenedor del logo */
+.logo-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  width: 150px;
+  height: auto;
+}
+
+/* Estilos para los enlaces de navegación */
+.nav-links {
+  flex: 2; /* 🔹 da espacio al centro */
+  display: flex;
+  justify-content: center; /* 🔹 centra horizontalmente los enlaces */
+  align-items: center;
+}
+
+.nav-links ul {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+/* Estilos para los enlaces */
+.nav-links a {
+  color: black;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+}
+
+/* Ícono del carrito */
+.cart-icon {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  color: black;        /* 🔹 siempre visible */
+  font-size: 1.8rem;   /* 🔹 un poco más grande */
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.cart-icon:hover {
+  color: #444;
+  transform: scale(1.1);
+}
+
+/* ======= SECCIÓN SOBRE DE MI TIERRA BELLA ======= */
+.about-section {
+  width: 90%;
+  margin-top: 950px;
+  background-color: white;
+  color: black;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Contenedor principal de video + contenido */
+.about-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+/* VIDEO IZQUIERDA */
+.about-video {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-video video {
+  width: 100%;
+  max-width: 780px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* CONTENEDOR DERECHA (imagen + texto) */
+.about-text-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: left;
+}
+
+.about-image {
+  width: 40%;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.about-text {
+  max-width: 500px;
+}
+
+.about-text h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+  .about-content {
+    flex-direction: column;
+  }
+
+  .about-video,
+  .about-text-container {
+    max-width: 100%;
+  }
+
+  .about-image {
+    width: 100%;
+  }
+
+  .about-text {
+    text-align: center;
+  }
+}
+
+/* ======== SECCIÓN Descubre nuestras obras ======== */
+.works-section {
+  width: 90%;
+  margin: 60px auto;
+  text-align: center;
+}
+
+.works-section h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #222;
+}
+
+/* Carrusel simple con 3 imágenes */
+.works-carousel {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  overflow: hidden;
+}
+
+.obra-slide {
+  flex: 1 1 30%;
+  max-width: 25%;
+  transition: transform 0.3s ease;
+}
+
+.obra-image {
+  width: 70%;
+  height: auto;
+  border-radius: 12px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+}
+
+.obra-image:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .works-carousel {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .obra-slide {
+    max-width: 80%;
+  }
+}
+/* ======== BOTÓN DE WHATSAPP FLOTANTE ======== */
+.whatsapp-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background-color: #25D366;
+  border-radius: 50%;
+  width: 65px;
+  height: 65px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  transition: transform 0.3s ease;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+}
+
+.whatsapp-icon {
+  width: 40px;
+  height: 40px;
+  filter: brightness(0) invert(1); /* hace el ícono blanco */
+}

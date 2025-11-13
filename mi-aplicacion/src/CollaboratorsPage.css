@@ -1,0 +1,78 @@
+/* pequeño reset */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, "Helvetica Neue", Arial, sans-serif; color: #555; }
+
+/* contenedor central */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+/* HERO: mostrar la imagen completa manteniendo proporción */
+.hero {
+  width: 100%;
+  background: #fff;
+}
+.hero-img {
+  width: 100%;
+  height: auto;        /*  que no tenga height fijo para evitar recortes */
+  display: block;
+  object-fit: contain; /* object-fit no recorta al usar height:auto; queda por si deseas control */
+}
+
+/* stack de secciones (Familia / Equipo / Wixarikas) */
+.content-stack {
+  padding-top: 54px;
+  padding-bottom: 80px;
+}
+
+/* cada bloque tiene el mismo patrón: título grande y texto centrado o alineado */
+.section-block {
+  margin-bottom: 56px;
+  text-align: center;
+}
+
+/* título grande (imitando la imagen de referencia) */
+.section-title {
+  font-size: 3.4rem;
+  letter-spacing: 1px;
+  margin: 0 0 26px 0;
+  color: #54585b;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* cuerpo del bloque (texto centrado con max-width) */
+.section-body {
+  display: flex;
+  justify-content: center;
+}
+.text-col {
+  max-width: 760px;
+  text-align: left; /* en la imagen, el texto está alineado a la izquierda pero centrado con ancho limitado */
+}
+
+/* párrafos principales */
+.lead-text {
+  color: #6b6f73;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  margin: 0 0 18px 0;
+}
+
+/* para que los bloques sin foto tengan la misma separación visual */
+.section-body.no-hero { padding-top: 8px; }
+
+/* responsive */
+@media (max-width: 980px) {
+  .section-title { font-size: 2.4rem; }
+  .text-col { max-width: 100%; padding: 0 18px; }
+}
+
+@media (max-width: 640px) {
+  .hero-img { max-height: 360px; object-fit: cover; } /* si en móvil quieres limitar */
+  .section-title { font-size: 1.8rem; }
+  .container { padding: 18px; }
+  .lead-text { font-size: 0.98rem; line-height: 1.7; }
+}

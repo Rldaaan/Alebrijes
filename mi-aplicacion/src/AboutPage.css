@@ -1,0 +1,175 @@
+
+.about-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Cada sección centrada y con máximo ancho */
+.section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  width: 100%;
+  max-width: 1100px; /* limita la expansión */
+  margin: 60px auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+/* Para invertir layout cuando uses .reverse */
+.reverse {
+  flex-direction: row-reverse;
+}
+
+/* ----------------------
+   CONTENEDOR DE IMAGEN
+   ----------------------
+   Importante: fijamos que no crezca (flex: 0 0 auto)
+   y que el fondo blanco se ajuste al tamaño de la imagen.
+*/
+.about-image {
+  flex: 0 0 auto;          /* no ocupa espacio extra */
+  display: inline-block;   /* se ajusta al contenido (la imagen) */
+  background: #ffffff;
+  padding: 8px;            /* espacio del marco blanco */
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+  box-sizing: border-box;
+}
+
+/* Imagen: tamaño controlado y bloque (sin gaps inline) */
+.about-image img {
+  display: block;
+  width: 400px;    /* tamaño por defecto: ajustar si quieres más grande/pequeño */
+  height: auto;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* ----------------------
+   TEXTO AL LADO DE LA IMAGEN
+   ---------------------- */
+.about-text {
+  flex: 0 0 450px; /* ancho fijo para que texto y caja coincidan visualmente */
+  max-width: 450px;
+  margin: 0;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.about-text h1,
+.about-text h2 {
+  font-size: 34px;
+  font-weight: bold;
+  margin: 0 0 10px 0;
+}
+
+.about-text p {
+  font-size: 18px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ----------------------
+   VISIÓN GLOBAL (NO TOCAR tamaño)
+   ---------------------- */
+.centered-section {
+  width: 100%;
+  text-align: center;
+  margin: 60px auto;
+  padding: 20px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.centered-title {
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+}
+
+/* Mantener su propio cuadro blanco adaptado */
+.centered-image {
+  display: inline-block;
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+  box-sizing: border-box;
+}
+
+.centered-image img {
+  width: 55%;
+  max-width: 900px;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+  margin: 0 auto 20px auto;
+}
+
+.centered-text {
+  font-size: 1.2rem;
+  max-width: 850px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ----------------------
+   RESPONSIVE
+   ---------------------- */
+@media (max-width: 1000px) {
+  .section {
+    gap: 28px;
+    padding: 0 16px;
+  }
+  .about-text {
+    flex: 0 0 360px;
+    max-width: 360px;
+  }
+  .about-image img {
+    width: 260px;
+  }
+  .centered-image img {
+    width: 70%;
+  }
+}
+
+@media (max-width: 850px) {
+  .section,
+  .reverse {
+    flex-direction: column;
+    text-align: center;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* En móvil la imagen toma la mayor parte del ancho dentro de su cuadro */
+  .about-image img {
+    width: 90%;
+  }
+
+  /* Texto se hace fluido en móvil */
+  .about-text {
+    flex: 0 0 auto;
+    max-width: 90%;
+    margin-top: 14px;
+  }
+
+  .centered-image img {
+    width: 90%;
+  }
+}
+
+/* pequeños refinamientos visuales */
+.about-image, .centered-image {
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.about-image:hover, .centered-image:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+}

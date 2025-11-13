@@ -1,0 +1,152 @@
+.contact-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  min-height: 80vh;
+  padding-top: 18px;
+  background-color: #f9f9f9;
+}
+
+
+.sent-message {
+  background-color: #e6ffed;
+  color: #0b6b2f;
+  border: 1px solid #b9f0c7;
+  padding: 8px 16px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 1.05em;
+  font-weight: 600;
+  animation: fadeIn 0.24s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Contenedor del formulario: usamos GRID para alinear perfectamente */
+.contact-form {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 columnas iguales */
+  gap: 18px 20px;                        /* row-gap / column-gap */
+  align-items: start;
+  width: 100%;
+  max-width: 80%;
+  padding: 20px;
+  background-color: rgba(255,255,255,0.92);
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.08);
+  font-size: 1.05rem;
+  box-sizing: border-box;
+}
+
+/* Cada grupo mantiene label + input */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* El textarea ocupa toda la fila */
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+/* Etiquetas */
+.contact-form label {
+  margin-bottom: 6px;
+  font-size: 1.02rem;
+  color: #222;
+  font-weight: 600;
+}
+
+/* Inputs y textarea: alturas iguales y box-sizing para que todo cuadre */
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form input[type="tel"],
+.contact-form input[type="password"],
+.contact-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem;
+  background: #fff;
+  transition: box-shadow .15s, border-color .15s;
+}
+
+/* Forzar altura consistente en inputs de la fila */
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form input[type="tel"] {
+  height: 44px;
+}
+
+/* Textarea más alto */
+.contact-form textarea {
+  min-height: 140px;
+  resize: vertical;
+  padding-top: 12px;
+}
+
+/* Focus */
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #7ed0f7;
+  box-shadow: 0 6px 18px rgba(126,208,247,0.12);
+}
+
+/* Botón enviar: lo colocamos al final y que ocupe toda la fila */
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-start; /* ajuste: izquierda como tu diseño */
+  margin-top: 8px;
+}
+.contact-form input[type="submit"] {
+  padding: 10px 18px;
+  background-color: #007bff;
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.05rem;
+  transition: transform .08s ease, box-shadow .12s ease;
+}
+.contact-form input[type="submit"]:hover {
+  background-color: #0056b3;
+  transform: translateY(-1px);
+}
+
+/* Mensajes de error (si los usas) */
+.error {
+  color: #d93025;
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+/* RESPONSIVE: en pantallas medias usamos 2 columnas, en móviles 1 */
+@media (max-width: 1000px) {
+  .contact-form {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding: 18px;
+    max-width: 92%;
+  }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-actions { justify-content: center; }
+}
+
+@media (max-width: 560px) {
+  .contact-form {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 14px;
+  }
+  .form-actions { justify-content: center; }
+}
